@@ -56,7 +56,7 @@ do
 	local filename = "StreamBuffer"
 
 	StreamBuffer = loadstring(
-		game:HttpGet("https://raw.githubusercontent.com/luau/SomeHub/main/" .. filename .. ".luau", true),
+		game:HttpGet("https://raw.githubusercontent.com/real-dyn/Utility/main/" .. filename .. ".luau", true),
 		filename
 	)()
 end
@@ -67,7 +67,7 @@ do
 
 	local finder
 	finder, global_container = loadstring(
-		game:HttpGet("https://raw.githubusercontent.com/luau/SomeHub/main/" .. filename .. ".luau", true),
+		game:HttpGet("https://raw.githubusercontent.com/real-dyn/Utility/main/" .. filename .. ".luau", true),
 		filename
 	)()
 
@@ -3624,7 +3624,7 @@ end
 	Saves instances with specified options. Example:
 	```lua
 	local Params = {
-		RepoURL = "https://raw.githubusercontent.com/luau/UniversalSynSaveInstance/main/",
+		RepoURL = "https://raw.githubusercontent.com/real-dyn/UntitledSaveInstance/main/",
 		SSI = "saveinstance",
 	}
 
@@ -6433,7 +6433,7 @@ local function synsaveinstance(...)
 			pcall(function()
 				local rbxcrypt_b64 = loadstring(
 					game:HttpGet(
-						"https://raw.githubusercontent.com/daily3014/rbx-algorithms/refs/heads/main/src/Encoding/Base64.luau",
+						"https://raw.githubusercontent.com/real-dyn/UntitledSaveInstance/refs/heads/main/Utility/Base64.luau",
 						true
 					),
 					"Base64"

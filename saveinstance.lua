@@ -37,7 +37,7 @@ do
 
 	local finder
 	finder, global_container = loadstring(
-		game:HttpGet("https://raw.githubusercontent.com/luau/SomeHub/main/" .. filename .. ".luau", true),
+		game:HttpGet("https://raw.githubusercontent.com/real-dyn/Utility/main/" .. filename .. ".luau", true),
 		filename
 	)()
 
@@ -4162,7 +4162,7 @@ local function synsaveinstance(CustomOptions, CustomOptions2)
 					pcall(function()
 						local b64_enc_buf = loadstring(
 							game:HttpGet(
-								"https://raw.githubusercontent.com/daily3014/rbx-cryptography/refs/heads/main/src/Utilities/Base64.luau",
+								"https://raw.githubusercontent.com/real-dyn/UntitledSaveInstance/refs/heads/main/Utility/Base64.luau",
 								true
 							),
 							"Base64"
