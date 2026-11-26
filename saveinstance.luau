@@ -51,25 +51,30 @@ local service = setmetatable({}, {
 	end,
 })
 
-local StreamBuffer
-do
-	local filename = "StreamBuffer"
+local UTILITY_BASE = "https://raw.githubusercontent.com/real-dyn/UntitledSaveInstance/main/Utility/"
 
-	StreamBuffer = loadstring(
-		game:HttpGet("https://raw.githubusercontent.com/real-dyn/Utility/main/" .. filename .. ".luau", true),
-		filename
-	)()
+local function loadUtility(filename)
+	local ok, source = pcall(function()
+		return game:HttpGet(UTILITY_BASE .. filename .. ".luau", true)
+	end)
+	if not ok then
+		error(("UntitledSaveInstance: failed to fetch Utility/%s.luau: %s"):format(filename, tostring(source)), 0)
+	end
+
+	local chunk, loadError = loadstring(source, filename)
+	if not chunk then
+		error(("UntitledSaveInstance: failed to compile Utility/%s.luau: %s"):format(filename, tostring(loadError)), 0)
+	end
+
+	return chunk()
 end
+
+local StreamBuffer = loadUtility("StreamBuffer")
 
 local global_container
 do
-	local filename = "UniversalMethodFinder"
-
 	local finder
-	finder, global_container = loadstring(
-		game:HttpGet("https://raw.githubusercontent.com/real-dyn/Utility/main/" .. filename .. ".luau", true),
-		filename
-	)()
+	finder, global_container = loadUtility("UniversalMethodFinder")
 
 	finder({
 		-- request = 'string.find(...,"request",nil,true) and not string.find(...,"internal",nil,true)',
@@ -6432,10 +6437,7 @@ local function synsaveinstance(...)
 			local rbxcrypt_encode, rbxcrypt_decode
 			pcall(function()
 				local rbxcrypt_b64 = loadstring(
-					game:HttpGet(
-						"https://raw.githubusercontent.com/real-dyn/UntitledSaveInstance/refs/heads/main/Utility/Base64.luau",
-						true
-					),
+					game:HttpGet(UTILITY_BASE .. "Base64.luau", true),
 					"Base64"
 				)()
 				local enc = rbxcrypt_b64.Encode

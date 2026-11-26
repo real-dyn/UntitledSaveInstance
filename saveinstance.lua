@@ -31,15 +31,28 @@ local function ArrayToDict(t, hydridMode, valueOverride, typeStrict)
 	return tmp
 end
 
+local UTILITY_BASE = "https://raw.githubusercontent.com/real-dyn/UntitledSaveInstance/main/Utility/"
+
+local function loadUtility(filename)
+	local ok, source = pcall(function()
+		return game:HttpGet(UTILITY_BASE .. filename .. ".luau", true)
+	end)
+	if not ok then
+		error(("UntitledSaveInstance: failed to fetch Utility/%s.luau: %s"):format(filename, tostring(source)), 0)
+	end
+
+	local chunk, loadError = loadstring(source, filename)
+	if not chunk then
+		error(("UntitledSaveInstance: failed to compile Utility/%s.luau: %s"):format(filename, tostring(loadError)), 0)
+	end
+
+	return chunk()
+end
+
 local global_container
 do
-	local filename = "UniversalMethodFinder"
-
 	local finder
-	finder, global_container = loadstring(
-		game:HttpGet("https://raw.githubusercontent.com/real-dyn/Utility/main/" .. filename .. ".luau", true),
-		filename
-	)()
+	finder, global_container = loadUtility("UniversalMethodFinder")
 
 	finder({
 		-- readbinarystring = 'string.find(...,"bin",nil,true)', -- ! Could match some unwanted stuff (getbinaryindex)
@@ -4161,10 +4174,7 @@ local function synsaveinstance(CustomOptions, CustomOptions2)
 					local rbxcrypt_base64encode
 					pcall(function()
 						local b64_enc_buf = loadstring(
-							game:HttpGet(
-								"https://raw.githubusercontent.com/real-dyn/UntitledSaveInstance/refs/heads/main/Utility/Base64.luau",
-								true
-							),
+							game:HttpGet(UTILITY_BASE .. "Base64.luau", true),
 							"Base64"
 						)().Encode
 						rbxcrypt_base64encode = function(raw)
