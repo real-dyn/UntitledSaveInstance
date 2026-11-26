@@ -24,10 +24,9 @@ Users are responsible for ensuring their usage complies with all applicable rule
 
 The maintainers do not support or condone misuse of this software and are not responsible for how it is used.
 
-# USSI OFFICIAL DISCORD SERVER:<br/>
+# USSI OFFICIAL DISCORD SERVER:
 
-<https: discord.com invite wx4thpasmw> **/** <https: discord.gg wx4thpasmw><br/>
-[<img src="https://web.archive.org/web/20260713160220im_/https://discordapp.com/api/guilds/1022465460517740654/widget.png?style=banner2" alt="Our Official Discord Server!"></img>](https://discord.com/invite/wx4ThpAsmw)<br/>
+https://discord.com/invite/wx4ThpAsmw
 
 # Warning!
 
